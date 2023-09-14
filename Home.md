@@ -23,6 +23,7 @@ This documentation provides detailed information about the API endpoints of my a
    - [Accept, Decline or Counter a Bid](#accept-decline-or-counter-a-bid)
 5. [Showing Routes](#showing-routes)
    - [Create a Showing](#create-a-showing)
+   - [Review a Showing](#review-a-showing)
    - [RSVP for a Showing](#rsvp-for-a-showing)
    - [View All Showings](#view-all-showings)
 6. [Image Routes](#image-routes)
