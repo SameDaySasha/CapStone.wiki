@@ -14,7 +14,7 @@ As a manager, I want to edit or delete listings to ensure that the property deta
 ### Showing Scheduling and Management 
 As a manager, I want to schedule, reschedule or cancel property showings to effectively manage property visits.
 
-### Bid Management 
+### Bid Management (Stretch Goal)
 As a manager, I want to review and manage bids (accept, decline, counter with a final offer) to negotiate the property price with potential customers.
 
 ### Analytics (Stretch Goal) 
