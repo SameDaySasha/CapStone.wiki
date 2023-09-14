@@ -706,3 +706,53 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
     "error": "Error with rsvpRoute - Unauthorized access"
   }
 
+### Place a Bid (Stretch Goal)
+
+**Description:**
+This endpoint allows a customer to place a bid on a listing. It is a crucial function that enables the bidding system where potential buyers can place bids on listings they are interested in.
+
+- Require Authentication: Yes
+
+**Request:**
+- URL: `/listings/<int:listing_id>/bids`
+- Method: POST
+- Headers:
+  - Content-Type: application/json
+- Body:
+  ```json
+  {
+    "amount": 250000.00,
+    "status": "open"
+  }
+
+**Successful Response:**
+- Status Code: 201
+- Body:
+  ```json
+  {
+    "message": "Bid successfully placed",
+    "bid": {
+      "id": 1,
+      "created_by": 12345, // This is automatically generated based on the authorized user
+      "listing_id": 101,
+      "amount": 250000.00,
+      "status": "open",
+      "created_at": "2023-09-15T10:00:00Z",
+      "updated_at": "2023-09-15T10:00:00Z"
+    }
+  }
+
+**Error Response:**
+- Status Code: 400
+- Body:
+  ```json
+  {
+    "error": "Error with placeBidRoute - Invalid input data"
+  }
+- or
+- Status Code: 403
+- Body:
+  ```json
+  {
+    "error": "Error with placeBidRoute - Unauthorized access"
+  }
