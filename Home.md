@@ -473,3 +473,37 @@ This endpoint allows the manager to remove a listing from the platform. This cou
         "detail": "Permission denied"
       }
     }
+
+### Create a Showing
+
+**Description:**
+This endpoint allows the manager to create a new showing for a specific listing. The manager needs to specify the listing ID, the time of the showing, and the initial status of the showing.
+
+- Require Authentication: Yes (Manager Only)
+
+**Request:**
+- URL: `/listings/<int:listing_id>/showings`
+- Method: POST
+- Headers:
+  - Content-Type: application/json
+- Body:
+  ```json
+  {
+    "time": "2023-09-20T14:00:00Z",
+    "status": "Open"
+  }
+
+**Successful Response:**
+- Status Code: 201
+- Body:
+  ```json
+  {
+    "id": 1,
+    "created_by": 1,
+    "listing_id": 1,
+    "time": "2023-09-20T14:00:00Z",
+    "status": "Open",
+    "created_at": "2023-09-15T10:00:00Z",
+    "updated_at": "2023-09-15T10:00:00Z"
+  }
+
