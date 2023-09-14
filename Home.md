@@ -23,7 +23,7 @@ This documentation provides detailed information about the API endpoints of my a
    - [Accept, Decline or Counter a Bid](#accept-decline-or-counter-a-bid)
 5. [Showing Routes](#showing-routes)
    - [Create a Showing](#create-a-showing)
-   - [RSVP for a Showing](#rsvp-for-a-showing)
+   - [RSVP for a Showing (Stretch)](#rsvp-for-a-showing)
    - [View All Showings](#view-all-showings)
 6. [Image Routes](#image-routes)
    - [Add Images to a Listing](#add-images-to-a-listing)
@@ -601,5 +601,60 @@ This endpoint allows the listing manager to delete a scheduled showing. It helps
   ```json
   {
     "error": "Error with deleteShowingRoute - Unauthorized access"
+  }
+### RSVP for a Showing (Stretch)
+
+**Description:**
+This endpoint allows a customer to RSVP for a showing. It helps in organizing the showings more effectively by keeping a track of interested customers. The RSVP system will facilitate better communication between the listing managers and potential buyers.
+
+- Require Authentication: Yes
+
+**Request:**
+- URL: `/listings/<int:listing_id>/showings/<int:showing_id>/rsvp`
+- Method: POST
+- Headers:
+  - Content-Type: application/json
+- Body:
+  ```json
+  {
+    "user_id": 12345
+  }
+
+**Successful Response:**
+- Status Code: 201
+- Body:
+  ```json
+  {
+    "message": "RSVP successfully created",
+    "showing": {
+      "id": 1,
+      "listing_id": 101,
+      "time": "2023-10-01T15:00:00Z",
+      "status": "Open",
+      "created_at": "2023-09-14T10:00:00Z",
+      "updated_at": "2023-09-14T10:00:00Z",
+      "rsvps": [
+        {
+          "user_id": 12345,
+          "username": "johndoe",
+          "rsvp_time": "2023-09-15T10:00:00Z"
+        }
+      ]
+    }
+  }
+
+**Error Response:**
+- Status Code: 400
+- Body:
+  ```json
+  {
+    "error": "Error with rsvpRoute - Invalid input data"
+  }
+- or
+- Status Code: 403
+- Body:
+  ```json
+  {
+    "error": "Error with rsvpRoute - Unauthorized access"
   }
 
