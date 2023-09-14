@@ -187,7 +187,7 @@ This endpoint allows a new user to sign up for the application. It requires the 
   ```json
   {
     "id": 2,
-    "username": "newuser",
+    "username": "demoUser",
     "email": "newuser@example.com"
   }
 
