@@ -257,3 +257,53 @@ This endpoint retrieves all the listings available in the database. It is primar
     "message": "Internal server error"
   }
 
+### Get Listing by ID
+
+**Description:**
+This endpoint retrieves the details of a specific listing by its ID. It is utilized to display detailed information about a particular listing on its individual page.
+
+- Require Authentication: Yes
+
+**Request:**
+- URL: `/listings/<int:id>`
+- Method: GET
+- Headers:
+  - Content-Type: application/json
+
+**Successful Response:**
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "id": 1,
+    "created_by": 1,  // The manager's user ID
+    "title": "Beautiful Family Home",
+    "description": "A lovely 4-bedroom family home with a large backyard.",
+    "address": "123 Main St",
+    "city": "Springfield",
+    "state": "FL",
+    "country": "USA",
+    "zip_code": "12345",
+    "price": 500000.00,
+    "main_image": "url/to/main/image1.jpg",
+    "created_at": "2023-09-14T10:00:00Z",
+    "updated_at": "2023-09-14T10:00:00Z"
+  }
+
+**Error Responses:**
+- If the listing ID does not exist:
+  - Status Code: 404
+  - Body:
+    ```json
+    {
+      "error": "Error with GetListingByIDRoute",
+      "message": "Listing not found"
+    }
+- If there is a server error:
+  - Status Code: 500
+  - Body:
+    ```json
+    {
+      "error": "Error with GetListingByIDRoute",
+      "message": "Internal server error"
+    }
