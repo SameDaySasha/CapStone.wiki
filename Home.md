@@ -14,35 +14,8 @@ As a manager, I want to edit or delete listings to ensure that the property deta
 ### Showing Scheduling and Management 
 As a manager, I want to schedule, reschedule or cancel property showings to effectively manage property visits.
 
-### Bid Management 
-As a manager, I want to review and manage bids (accept, decline, counter with a final offer) to negotiate the property price with potential customers.
 
-### Analytics (Stretch Goal) 
-As a manager, I want to track the performance metrics of listings and showings to make informed business decisions.
-
-## For Customers
-
-### View Listings 
-As a customer, I want to view property listings to find properties that match my criteria.
-
-### Schedule Showings 
-As a customer, I want to RSVP and change my mind about showings to visit the properties I am interested in.
-
-### Bid on Properties 
-As a customer, I want to place, counter, or finalize bids on properties to negotiate the purchase price.
-
-# Stretch Goal User Stories (For Salespeople, if time permits)
-
-## Team Management (for Managers) 
-As a manager, I want to invite salespeople to my team and oversee their performance to expand the business operations.
-
-## Listing and Showing Management (for Salespeople) 
-As a salesperson, I want to create and manage listings and showings to assist the manager in handling business operations.
-
-## View Performance Metrics (for Salespeople) 
-As a salesperson, I want to view my performance metrics to track my sales and improve performance.
-
-API Documentation
+**API Documentation**
 
 This documentation provides detailed information about the API endpoints of my application, including examples of JSON inputs and outputs for both successful and error cases. The idea is to use these examples directly in Postman or for fetch requests in my application.
 
