@@ -365,3 +365,70 @@ This endpoint allows the manager to create a new listing. It is essential for ad
         "price": ["Price must be a positive number"]
       }
     }
+
+### Update Listing
+
+**Description:**
+This endpoint allows the manager to update the details of an existing listing. This functionality is crucial for maintaining the accuracy and relevance of the property listings on the platform.
+
+- Require Authentication: Yes
+
+**Request:**
+- URL: `/listings/<int:id>`
+- Method: PUT
+- Headers:
+  - Content-Type: application/json
+- Body:
+  ```json
+  {
+    "title": "Modern Loft",
+    "description": "A newly renovated and modern loft in the city center.",
+    "address": "456 High St, Suite 101",
+    "city": "Springfield",
+    "state": "FL",
+    "country": "USA",
+    "zip_code": "12345",
+    "price": 765000.00,
+    "main_image": "url/to/new/main/image.jpg"
+  }
+
+**Successful Response:**
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "id": 2,
+    "created_by": 1, 
+    "title": "Modern Loft",
+    "description": "A newly renovated and modern loft in the city center.",
+    "address": "456 High St, Suite 101",
+    "city": "Springfield",
+    "state": "FL",
+    "country": "USA",
+    "zip_code": "12345",
+    "price": 765000.00,
+    "main_image": "url/to/new/main/image.jpg",
+    "created_at": "2023-09-14T12:00:00Z",
+    "updated_at": "2023-09-14T14:00:00Z"
+  }
+
+**Error Responses:**
+- If the listing with the given ID does not exist:
+  - Status Code: 404
+  - Body:
+    ```json
+    {
+      "errors": {
+        "detail": "Listing not found"
+      }
+    }
+- If there are missing fields or other validation errors:
+  - Status Code: 400
+  - Body:
+    ```json
+    {
+      "errors": {
+        "title": ["Title can't be blank"],
+        "price": ["Price must be a positive number"]
+      }
+    }
