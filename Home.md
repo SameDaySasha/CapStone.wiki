@@ -1,5 +1,5 @@
 #
-![](https://pasteboard.co/OJIaQDkOZGAf.png)
+![](https://gcdnb.pbrd.co/images/OJIaQDkOZGAf.png?o=1)
 
 # Core User Stories (for the MVP)
 
