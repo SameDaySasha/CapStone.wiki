@@ -198,3 +198,5 @@ This endpoint allows a new user to sign up for the application. It requires the 
   {
     "errors": ["error message 1", "error message 2"]
   }
+
+
