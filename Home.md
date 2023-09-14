@@ -1,6 +1,4 @@
-# 
 ![](https://pasteboard.co/Z7m5orYNIGvg.png)
-
 
 API Documentation
 
