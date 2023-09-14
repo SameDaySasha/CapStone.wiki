@@ -199,4 +199,61 @@ This endpoint allows a new user to sign up for the application. It requires the 
     "errors": ["error message 1", "error message 2"]
   }
 
+### Get All Listings
+
+**Endpoint:**
+- URL: `/listings`
+- Method: GET
+
+**Headers:**
+- Content-Type: application/json
+
+**Description:**
+This endpoint retrieves all the listings available in the database. It is primarily used to display the listings on the home page of the website. This route does not require authentication.
+
+**Successful Response:**
+- Status Code: 200
+- Body:
+  ```json
+  [
+    {
+      "id": 1,
+      "created_by": 1,  // The manager's user ID
+      "title": "Beautiful Family Home",
+      "description": "A lovely 4-bedroom family home with a large backyard.",
+      "address": "123 Main St",
+      "city": "Springfield",
+      "state": "FL",
+      "country": "USA",
+      "zip_code": "12345",
+      "price": 500000.00,
+      "main_image": "url/to/main/image1.jpg",
+      "created_at": "2023-09-14T10:00:00Z",
+      "updated_at": "2023-09-14T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "created_by": 1,  // The manager's user ID
+      "title": "Modern Apartment",
+      "description": "A modern 2-bedroom apartment in the city center.",
+      "address": "456 Elm St",
+      "city": "Springfield",
+      "state": "FL",
+      "country": "USA",
+      "zip_code": "12346",
+      "price": 300000.00,
+      "main_image": "url/to/main/image2.jpg",
+      "created_at": "2023-09-14T10:05:00Z",
+      "updated_at": "2023-09-14T10:05:00Z"
+    }
+  ]
+
+**Error Response:**
+- Status Code: 500
+- Body:
+  ```json
+  {
+    "error": "Error with GetAllListingsRoute",
+    "message": "Internal server error"
+  }
 
