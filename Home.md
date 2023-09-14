@@ -706,10 +706,10 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
     "error": "Error with rsvpRoute - Unauthorized access"
   }
 
-### Place a Bid (Stretch Goal)
+### Place a Bid
 
 **Description:**
-This endpoint allows a customer to place a bid on a listing. It is a crucial function that enables the bidding system where potential buyers can place bids on listings they are interested in.
+**(Stretch Goal):**This endpoint allows a customer to place a bid on a listing. It is a crucial function that enables the bidding system where potential buyers can place bids on listings they are interested in.
 
 - Require Authentication: Yes
 
