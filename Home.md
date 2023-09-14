@@ -1,4 +1,6 @@
-# API Documentation
+#
+<img width="1030" alt="Screenshot 2023-09-14 at 2 06 05 PM" src="https://github.com/SameDaySasha/CapStone/assets/111303031/f14b0d0a-a680-4f57-b666-55381ef822bb">
+ API Documentation
 
 This documentation provides detailed information about the API endpoints of my application, including examples of JSON inputs and outputs for both successful and error cases. The idea is to use these examples directly in Postman or for fetch requests in my application.
 
