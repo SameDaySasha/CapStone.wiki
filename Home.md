@@ -507,3 +507,36 @@ This endpoint allows the manager to create a new showing for a specific listing.
     "updated_at": "2023-09-15T10:00:00Z"
   }
 
+### Update a Showing
+
+**Description:**
+This endpoint allows a manager to update the details of a showing, such as changing the time or updating the status. The manager needs to specify the listing ID and the showing ID to update a specific showing.
+
+- Require Authentication: Yes (Manager Only)
+
+**Request:**
+- URL: `/listings/<int:listing_id>/showings/<int:showing_id>`
+- Method: PUT
+- Headers:
+  - Content-Type: application/json
+- Body:
+  ```json
+  {
+    "time": "2023-09-20T15:00:00Z",
+    "status": "Closed"
+  }
+
+**Successful Response:**
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "id": 1,
+    "created_by": 1,
+    "listing_id": 1,
+    "time": "2023-09-20T15:00:00Z",
+    "status": "Closed",
+    "created_at": "2023-09-15T10:00:00Z",
+    "updated_at": "2023-09-19T10:00:00Z"
+  }
+
