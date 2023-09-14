@@ -23,7 +23,7 @@ This documentation provides detailed information about the API endpoints of my a
    - [Accept, Decline or Counter a Bid](#accept-decline-or-counter-a-bid)
 5. [Showing Routes](#showing-routes)
    - [Create a Showing](#create-a-showing)
-   - [RSVP for a Showing (Stretch)](#rsvp-for-a-showing)
+   - [RSVP for a Showing](#rsvp-for-a-showing)
    - [View All Showings](#view-all-showings)
 6. [Image Routes](#image-routes)
    - [Add Images to a Listing](#add-images-to-a-listing)
@@ -602,9 +602,10 @@ This endpoint allows the listing manager to delete a scheduled showing. It helps
   {
     "error": "Error with deleteShowingRoute - Unauthorized access"
   }
-### RSVP for a Showing (Stretch)
+### RSVP for a Showing
 
 **Description:**
+***(Stretch)***
 This endpoint allows a customer to RSVP for a showing. It helps in organizing the showings more effectively by keeping a track of interested customers. The RSVP system will facilitate better communication between the listing managers and potential buyers.
 
 - Require Authentication: Yes
