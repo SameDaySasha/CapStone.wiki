@@ -567,3 +567,39 @@ This endpoint allows users to view the details of a scheduled showing for a part
     "updated_at": "2023-09-19T10:00:00Z"
   }
 
+### Delete a Showing
+
+**Description:**
+This endpoint allows the listing manager to delete a scheduled showing. It helps in managing and updating the showing schedule effectively, ensuring that canceled or outdated showings are removed from the system promptly.
+
+- Require Authentication: Yes
+
+**Request:**
+- URL: `/listings/<int:listing_id>/showings/<int:showing_id>`
+- Method: DELETE
+- Headers:
+  - Content-Type: application/json
+
+**Successful Response:**
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "message": "Showing successfully deleted"
+  }
+
+**Error Response:**
+- Status Code: 400
+- Body:
+  ```json
+  {
+    "error": "Error with deleteShowingRoute - Showing not found"
+  }
+- or
+- Status Code: 403
+- Body:
+  ```json
+  {
+    "error": "Error with deleteShowingRoute - Unauthorized access"
+  }
+
