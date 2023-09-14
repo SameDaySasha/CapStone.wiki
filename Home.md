@@ -276,7 +276,7 @@ This endpoint retrieves the details of a specific listing by its ID. It is utili
   ```json
   {
     "id": 1,
-    "created_by": 1,  // The manager's user ID
+    "created_by": 1, 
     "title": "Beautiful Family Home",
     "description": "A lovely 4-bedroom family home with a large backyard.",
     "address": "123 Main St",
