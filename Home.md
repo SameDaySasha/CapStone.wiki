@@ -25,7 +25,7 @@ As a manager, I want to track the performance metrics of listings and showings t
 ### View Listings 
 As a customer, I want to view property listings to find properties that match my criteria.
 
-### Schedule Showings 
+### Schedule Showings (Stretch)
 As a customer, I want to RSVP and change my mind about showings to visit the properties I am interested in.
 
 ### Bid on Properties 
