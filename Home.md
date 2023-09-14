@@ -1,5 +1,6 @@
-#
-![](https://pasteboard.co/Z7m5orYNIGvg.png)
+# ![](https://pasteboard.co/Z7m5orYNIGvg.png)
+
+
 ** API Documentation**
 
 This documentation provides detailed information about the API endpoints of my application, including examples of JSON inputs and outputs for both successful and error cases. The idea is to use these examples directly in Postman or for fetch requests in my application.
