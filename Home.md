@@ -308,7 +308,7 @@ This endpoint retrieves the details of a specific listing by its ID. It is utili
       "message": "Internal server error"
     }
 
-### Create a New Listing
+### Create New Listing
 
 **Description:**
 This endpoint allows the manager to create a new listing. It is essential for adding new properties to the platform.
