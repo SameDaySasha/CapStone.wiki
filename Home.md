@@ -27,7 +27,6 @@ This documentation provides detailed information about the API endpoints of my a
    - [Review a Showing](#review-a-showing)
    - [Delete a Showing](#delete-a-showing)
    - [RSVP for a Showing](#rsvp-for-a-showing)
-   - [View All Showings](#view-all-showings)
 6. [Image Routes](#image-routes)
    - [Add Images to a Listing](#add-images-to-a-listing)
    - [View Images for a Listing](#view-images-for-a-listing)
