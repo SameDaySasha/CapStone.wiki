@@ -307,3 +307,61 @@ This endpoint retrieves the details of a specific listing by its ID. It is utili
       "error": "Error with GetListingByIDRoute",
       "message": "Internal server error"
     }
+
+### Create a New Listing
+
+**Description:**
+This endpoint allows the manager to create a new listing. It is essential for adding new properties to the platform.
+
+- Require Authentication: Yes
+
+**Request:**
+- URL: `/listings`
+- Method: POST
+- Headers:
+  - Content-Type: application/json
+- Body:
+  ```json
+  {
+    "title": "Spacious Loft",
+    "description": "A modern and spacious loft in the city center.",
+    "address": "456 High St",
+    "city": "Springfield",
+    "state": "FL",
+    "country": "USA",
+    "zip_code": "12345",
+    "price": 750000.00,
+    "main_image": "url/to/main/image.jpg"
+  }
+
+**Successful Response:**
+- Status Code: 201
+- Body:
+  ```json
+  {
+    "id": 2,
+    "created_by": 1,  
+    "title": "Spacious Loft",
+    "description": "A modern and spacious loft in the city center.",
+    "address": "456 High St",
+    "city": "Springfield",
+    "state": "FL",
+    "country": "USA",
+    "zip_code": "12345",
+    "price": 750000.00,
+    "main_image": "url/to/main/image.jpg",
+    "created_at": "2023-09-14T12:00:00Z",
+    "updated_at": "2023-09-14T12:00:00Z"
+  }
+
+**Error Responses:**
+- If there are missing fields or other validation errors, a 400 status code will be returned along with a JSON object containing error messages.
+  - Status Code: 400
+  - Body:
+    ```json
+    {
+      "errors": {
+        "title": ["Title can't be blank"],
+        "price": ["Price must be a positive number"]
+      }
+    }
