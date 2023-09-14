@@ -540,3 +540,30 @@ This endpoint allows a manager to update the details of a showing, such as chang
     "updated_at": "2023-09-19T10:00:00Z"
   }
 
+### Review a Showing
+
+**Description:**
+This endpoint allows users to view the details of a scheduled showing for a particular listing. It can be used to populate a widget on the listing page, displaying the time and status of the showing. This helps potential customers to be aware of the upcoming showings for a specific listing.
+
+- Require Authentication: No
+
+**Request:**
+- URL: `/listings/<int:listing_id>/showings/<int:showing_id>`
+- Method: GET
+- Headers:
+  - Content-Type: application/json
+
+**Successful Response:**
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "id": 1,
+    "created_by": 1,
+    "listing_id": 1,
+    "time": "2023-09-20T15:00:00Z",
+    "status": "Open",
+    "created_at": "2023-09-15T10:00:00Z",
+    "updated_at": "2023-09-19T10:00:00Z"
+  }
+
