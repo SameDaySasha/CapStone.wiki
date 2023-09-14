@@ -733,7 +733,7 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
     "message": "Bid successfully placed",
     "bid": {
       "id": 1,
-      "created_by": 12345, // This is automatically generated based on the authorized user
+      "created_by": 12345,
       "listing_id": 101,
       "amount": 250000.00,
       "status": "open",
