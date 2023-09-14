@@ -432,3 +432,44 @@ This endpoint allows the manager to update the details of an existing listing. T
         "price": ["Price must be a positive number"]
       }
     }
+
+### Delete Listing
+
+**Description:**
+This endpoint allows the manager to remove a listing from the platform. This could be due to various reasons including the property being sold, withdrawn from the market, etc.
+
+- Require Authentication: Yes
+
+**Request:**
+- URL: `/listings/<int:id>`
+- Method: DELETE
+- Headers:
+  - Content-Type: application/json
+
+**Successful Response:**
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "message": "Listing deleted successfully"
+  }
+
+**Error Responses:**
+- If the listing with the given ID does not exist:
+  - Status Code: 404
+  - Body:
+    ```json
+    {
+      "errors": {
+        "detail": "Listing not found"
+      }
+    }
+- If the user trying to delete the listing is not authenticated or not the manager:
+  - Status Code: 403
+  - Body:
+    ```json
+    {
+      "errors": {
+        "detail": "Permission denied"
+      }
+    }
