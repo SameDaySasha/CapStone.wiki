@@ -65,7 +65,7 @@ This documentation provides detailed information about the API endpoints of my a
 4. [Bid Routes](#bid-routes)
    - [Place a Bid](#place-a-bid)
    - [Update Bid Status](#update-bid-status)
-   - [Accept, Decline or Counter a Bid](#accept-decline-or-counter-a-bid)
+   - [Delete a Bid](#delete-a-bid)
 5. [Showing Routes](#showing-routes)
    - [Create a Showing](#create-a-showing)
    - [Update a Showing](#update-a-showing)
@@ -787,6 +787,38 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
       "created_at": "2023-09-20T10:00:00Z",
       "updated_at": "2023-09-20T10:30:00Z"
     }
+  }
+
+**Error Response:**
+
+- Status Code: 400/403/404
+- Body:
+  ```json
+  {
+    "error": "Detailed error message"
+  }
+
+### Delete A Bid
+
+**Endpoint:**
+
+- URL: `/bids/<int:bid_id>`
+- Method: DELETE
+- Headers:
+  - Content-Type: application/json
+  - Authorization: Bearer {token}
+
+**Description:**
+This endpoint allows a user to delete a bid, typically as a response to a rejection from the other party. Deleting a bid is a definitive action and once a bid is deleted, it cannot be retrieved. This is a critical part of the bid negotiation process, providing a means to close a bid dialogue that won't proceed to a sale.
+
+**Successful Response:**
+
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "message": "Bid successfully deleted",
+    "bid_id": 1
   }
 
 **Error Response:**
