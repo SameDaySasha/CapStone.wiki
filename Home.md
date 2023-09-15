@@ -878,3 +878,49 @@ Allows the manager to add additional images to a listing to enhance the visual r
   {
     "error": "Forbidden, only managers can add images to listings"
   }
+### View Images for a Listing 
+
+**Description:**
+Allows users to view all the images attached to a specific listing. This would typically be used to populate an image gallery or carousel on the listing detail page.
+
+**Require Authentication:** False
+
+**Request:**
+
+- URL: `/listings/<int:listing_id>/images`
+- Method: GET
+- Headers:
+  - Content-Type: application/json
+
+**Successful Response:**
+
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "images": [
+      {
+        "id": 101,
+        "listing_id": 1,
+        "url": "http://example.com/path/to/image1.jpg",
+        "created_at": "2023-09-15T10:00:00Z",
+        "updated_at": "2023-09-15T10:00:00Z"
+      },
+      {
+        "id": 102,
+        "listing_id": 1,
+        "url": "http://example.com/path/to/image2.jpg",
+        "created_at": "2023-09-15T10:05:00Z",
+        "updated_at": "2023-09-15T10:05:00Z"
+      }
+    ]
+  }
+
+**Error Response:**
+
+- Status Code: 404
+- Body:
+  ```json
+  {
+    "error": "Listing not found"
+  }
