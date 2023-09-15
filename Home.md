@@ -64,7 +64,7 @@ This documentation provides detailed information about the API endpoints of my a
    - [Delete Listing](#delete-listing)
 4. [Bid Routes](#bid-routes)
    - [Place a Bid](#place-a-bid)
-   - [View All Bids](#view-all-bids)
+   - [Update Bid Status](#update-bid-status)
    - [Accept, Decline or Counter a Bid](#accept-decline-or-counter-a-bid)
 5. [Showing Routes](#showing-routes)
    - [Create a Showing](#create-a-showing)
@@ -756,53 +756,44 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
   {
     "error": "Error with placeBidRoute - Unauthorized access"
   }
-### Update a Bid (Stretch Goal)
+### Update Bid Status
 
-**Description:**
-This endpoint allows a customer to update their previously placed bid with a higher amount. It encourages competitive bidding and ensures that the user can increase their bid to have a higher chance of securing the listing.
+**Endpoint:**
 
-- Require Authentication: Yes
-
-**Request:**
-- URL: `/listings/<int:listing_id>/bids/<int:bid_id>`
-- Method: PUT
+- URL: `/bids/<int:bid_id>/status`
+- Method: POST
 - Headers:
   - Content-Type: application/json
+  - Authorization: Bearer {token}
 - Body:
   ```json
   {
-    "amount": 260000.00, 
-    "status": "open"
+    "action": "counter", // Can be 'accept', 'decline', or 'counter'
+    "amount": 500000 // Required if action is 'counter'
   }
 
 **Successful Response:**
+
 - Status Code: 200
 - Body:
   ```json
   {
-    "message": "Bid successfully updated",
+    "message": "Bid status updated successfully",
     "bid": {
       "id": 1,
-      "created_by": 12345,
-      "listing_id": 101,
-      "amount": 260000.00, 
-      "status": "open",
-      "created_at": "2023-09-15T10:00:00Z",
-      "updated_at": "2023-09-16T10:00:00Z" 
+      "listing_id": 1,
+      "amount": 500000,
+      "status": "countered",
+      "created_at": "2023-09-20T10:00:00Z",
+      "updated_at": "2023-09-20T10:30:00Z"
     }
   }
 
 **Error Response:**
-- Status Code: 400
+
+- Status Code: 400/403/404
 - Body:
   ```json
   {
-    "error": "Error with updateBidRoute - Invalid input data"
-  }
-- or
-- Status Code: 403
-- Body:
-  ```json
-  {
-    "error": "Error with updateBidRoute - Unauthorized access"
+    "error": "Detailed error message"
   }
