@@ -829,3 +829,51 @@ This endpoint allows a user to delete a bid, typically as a response to a reject
   {
     "error": "Detailed error message"
   }
+
+
+### Add Images to a Listing (Stretch Goal)
+
+**Description:**
+Allows the manager to add additional images to a listing to enhance the visual representation of the property.
+
+**Require Authentication:** True (Manager Only)
+
+**Request:**
+
+- URL: `/listings/<int:listing_id>/images`
+- Method: POST
+- Headers:
+  - Content-Type: application/json
+- Body:
+  ```json
+  {
+    "url": "http://example.com/path/to/image.jpg"
+  }
+
+**Successful Response:**
+
+- Status Code: 201
+- Body:
+  ```json
+  {
+    "id": 101,
+    "listing_id": 1,
+    "url": "http://example.com/path/to/image.jpg",
+    "created_at": "2023-09-15T10:00:00Z",
+    "updated_at": "2023-09-15T10:00:00Z"
+  }
+
+**Error Response:**
+
+- Status Code: 400
+- Body:
+  ```json
+  {
+    "error": "Invalid input data"
+  }
+- Status Code: 403
+- Body:
+  ```json
+  {
+    "error": "Forbidden, only managers can add images to listings"
+  }
