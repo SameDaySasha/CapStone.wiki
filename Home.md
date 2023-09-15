@@ -756,3 +756,53 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
   {
     "error": "Error with placeBidRoute - Unauthorized access"
   }
+### Update a Bid (Stretch Goal)
+
+**Description:**
+This endpoint allows a customer to update their previously placed bid with a higher amount. It encourages competitive bidding and ensures that the user can increase their bid to have a higher chance of securing the listing.
+
+- Require Authentication: Yes
+
+**Request:**
+- URL: `/listings/<int:listing_id>/bids/<int:bid_id>`
+- Method: PUT
+- Headers:
+  - Content-Type: application/json
+- Body:
+  ```json
+  {
+    "amount": 260000.00, 
+    "status": "open"
+  }
+
+**Successful Response:**
+- Status Code: 200
+- Body:
+  ```json
+  {
+    "message": "Bid successfully updated",
+    "bid": {
+      "id": 1,
+      "created_by": 12345,
+      "listing_id": 101,
+      "amount": 260000.00, 
+      "status": "open",
+      "created_at": "2023-09-15T10:00:00Z",
+      "updated_at": "2023-09-16T10:00:00Z" 
+    }
+  }
+
+**Error Response:**
+- Status Code: 400
+- Body:
+  ```json
+  {
+    "error": "Error with updateBidRoute - Invalid input data"
+  }
+- or
+- Status Code: 403
+- Body:
+  ```json
+  {
+    "error": "Error with updateBidRoute - Unauthorized access"
+  }
