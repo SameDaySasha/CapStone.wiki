@@ -830,8 +830,9 @@ This endpoint allows a user to delete a bid, typically as a response to a reject
     "error": "Detailed error message"
   }
 
+## Images 
 
-### Add Images to a Listing (Stretch Goal)
+### Add Image to a Listing 
 
 **Description:**
 Allows the manager to add additional images to a listing to enhance the visual representation of the property.
