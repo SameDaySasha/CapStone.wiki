@@ -830,9 +830,9 @@ This endpoint allows a user to delete a bid, typically as a response to a reject
     "error": "Detailed error message"
   }
 
-## Images 
+## Image Routes
 
-### Add Image to a Listing 
+### Add Images to a Listing 
 
 **Description:**
 Allows the manager to add additional images to a listing to enhance the visual representation of the property.
