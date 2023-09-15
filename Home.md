@@ -705,6 +705,7 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
   {
     "error": "Error with rsvpRoute - Unauthorized access"
   }
+## Bid Routes
 
 ### Place a Bid
 
