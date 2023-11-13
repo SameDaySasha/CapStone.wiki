@@ -726,7 +726,7 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
   ```json
   {
     "amount": 250000.00,
-    "status": "open"
+    "status": "pending"
   }
 
 **Successful Response:**
@@ -740,7 +740,7 @@ This endpoint allows a customer to RSVP for a showing. It helps in organizing th
       "created_by": 12345,
       "listing_id": 101,
       "amount": 250000.00,
-      "status": "open",
+      "status": "pending",
       "created_at": "2023-09-15T10:00:00Z",
       "updated_at": "2023-09-15T10:00:00Z"
     }
